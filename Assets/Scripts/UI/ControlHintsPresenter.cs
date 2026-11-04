@@ -165,7 +165,10 @@ public class ControlHintsPresenter : MonoBehaviour
 
         if (interaction.TryGetAimedInteractable(out Interactable interactable) && interactable != null)
         {
-            SetInteractHint(true, Loc(LocalizationKeys.HintInteract, interactableHintText));
+            string customHint = interactable.GetInteractionHint();
+            SetInteractHint(true, string.IsNullOrEmpty(customHint)
+                ? Loc(LocalizationKeys.HintInteract, interactableHintText)
+                : customHint);
             return;
         }
 

@@ -1450,8 +1450,9 @@ You: Goodbye, Mandy. # vo:p_28_l_23
 == Boyfriend_pager_ending ==
 ~ game_progression = 29
 J: Just arrived home. # vo:p_29_l_1
-J: Write me as soon as you’re coming home. # vo:p_29_l_2
+J: Check on the clothes and get home asap. # vo:p_29_l_2
 ~ ChangeCamera("Player")
+// Completion ending: look at a running washer and press E (Collect Clothes).
 -> END
 
 

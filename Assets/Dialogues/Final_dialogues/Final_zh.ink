@@ -1448,9 +1448,10 @@ VAR knows_backroom = false
 //  PHASE 29 After you talk to mandy, you will recieve a message from your boyfriend.
 // =============================================================================
 == Boyfriend_pager_ending ==
+// Completion ending: look at a running washer and press E (Collect Clothes).
 ~ game_progression = 29
 杰：刚到家。 # vo:p_29_l_1
-杰：你要回家了就马上给我发消息。 # vo:p_29_l_2
+杰：你去检查一下洗衣机，收完衣服马上回来。 # vo:p_29_l_2
 ~ ChangeCamera("Player")
 -> END
 

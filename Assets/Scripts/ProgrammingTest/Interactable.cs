@@ -15,6 +15,13 @@ public class Interactable : MonoBehaviour
     [Tooltip("Used when type is Event. Wire MinigameActivator.Activate here, etc.")]
     public UnityEvent onInteract;
 
+    [Header("Hint")]
+    [Tooltip("Optional look+E prompt. Empty uses the HUD default [E] Interact.")]
+    [SerializeField] private string interactionHint = "";
+
+    [Tooltip("Localization CSV key for Interaction Hint. Empty uses HintInteract unless Interaction Hint is set.")]
+    [SerializeField] private string interactionHintKey = "";
+
     [Header("Progression Gate")]
     [Tooltip("If enabled, game_progression must be >= Min Story Phase.")]
     [SerializeField] private bool useMinStoryPhase = false;
@@ -39,6 +46,31 @@ public class Interactable : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+    }
+
+    /// <summary>
+    /// Custom look+E prompt, or null to use the HUD default.
+    /// </summary>
+    public string GetInteractionHint()
+    {
+        if (string.IsNullOrEmpty(interactionHint) && string.IsNullOrEmpty(interactionHintKey))
+            return null;
+
+        string fallback = string.IsNullOrEmpty(interactionHint) ? "[E] Interact" : interactionHint;
+        string key = string.IsNullOrEmpty(interactionHintKey) ? LocalizationKeys.HintInteract : interactionHintKey;
+        return LocalizationService.Get(key, fallback);
+    }
+
+    public void SetInteractionHint(string key, string fallback)
+    {
+        interactionHintKey = key ?? "";
+        interactionHint = fallback ?? "";
+    }
+
+    public void SetMinStoryPhase(int phase)
+    {
+        useMinStoryPhase = true;
+        minStoryPhase = phase;
     }
 
     /// <summary>

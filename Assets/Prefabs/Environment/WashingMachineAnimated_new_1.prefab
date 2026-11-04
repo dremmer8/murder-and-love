@@ -793,6 +793,7 @@ GameObject:
   - component: {fileID: 1060327375688591714}
   - component: {fileID: 6051488406286473450}
   - component: {fileID: 5475095411534414917}
+  - component: {fileID: 8122094411534414921}
   m_Layer: 0
   m_Name: visual
   m_TagString: Untagged
@@ -855,6 +856,21 @@ MonoBehaviour:
   isWorkingParam: isWorking
   playOnStart: 0
   startWorking: 1
+--- !u!114 &8122094411534414921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2357028981244824725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e8a1b9d2f4e6a8b0c1d2e3f4a5b6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  doWorkTrigger: {fileID: 5475095411534414917}
+  colliderSize: {x: 0.9, y: 1.25, z: 0.9}
+  colliderCenter: {x: 0, y: 0.62, z: 0.15}
 --- !u!1 &2395003717707440351
 GameObject:
   m_ObjectHideFlags: 0

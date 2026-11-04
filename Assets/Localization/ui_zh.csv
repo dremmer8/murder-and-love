@@ -1,6 +1,7 @@
 key,text
 hint.check_pager,"[Tab键] 查看寻呼机 
 [控制键] 蹲下 "
+hint.collect_clothes_ending,[E] 收衣服（结局）
 hint.dialogue_choice,点击选项进行选择
 hint.dialogue_progress,[空格/点击] 继续
 hint.interact,[按E] 互动

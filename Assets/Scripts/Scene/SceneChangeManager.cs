@@ -140,6 +140,7 @@ public class SceneChangeManager : MonoBehaviour
         StoryPhaseController.ResetPlaySessionStaticState();
         DoWorkTrigger.ResetPlaySessionStaticState();
         MinigameActivator.ResetPlaySessionStaticState();
+        WashingMachineCollectClothesEnding.ResetPlaySessionStaticState();
     }
 
     /// <summary> Bootstrap scene used by <see cref="RestartGame"/>. </summary>

@@ -1,6 +1,7 @@
 ﻿key,text
 hint.check_pager,"[TAB] Pager prüfen
 [STRG] Ducken"
+hint.collect_clothes_ending,[E] Kleidung holen (Ende)
 hint.dialogue_choice,Zum Auswählen auf eine Option klicken
 hint.dialogue_progress,[LEERTASTE] Weiter
 hint.interact,[E] Interagieren

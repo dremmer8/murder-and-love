@@ -4,6 +4,7 @@
 public static class LocalizationKeys
 {
     public const string HintInteract = "hint.interact";
+    public const string HintCollectClothesEnding = "hint.collect_clothes_ending";
     public const string HintTalk = "hint.talk";
     public const string HintCheckPager = "hint.check_pager";
     public const string HintPagerFirstRing = "hint.pager_first_ring";

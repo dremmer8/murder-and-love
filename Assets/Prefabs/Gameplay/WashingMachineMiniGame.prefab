@@ -3397,6 +3397,7 @@ GameObject:
   - component: {fileID: 3625660002362473942}
   - component: {fileID: 657898517183491655}
   - component: {fileID: 246328429457799504}
+  - component: {fileID: 3625660002362473999}
   m_Layer: 0
   m_Name: WashingMachineMiniGame
   m_TagString: Untagged
@@ -3540,6 +3541,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8131392, y: 1.0262715, z: 1.4474272}
   m_Center: {x: -0.008837104, y: 0.5116443, z: 0.22371358}
+--- !u!114 &3625660002362473999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9162340133822518119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e8a1b9d2f4e6a8b0c1d2e3f4a5b6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  doWorkTrigger: {fileID: 0}
+  colliderSize: {x: 0.8131392, y: 1.0262715, z: 1.4474272}
+  colliderCenter: {x: -0.008837104, y: 0.5116443, z: 0.22371358}
 --- !u!1001 &269386008949247950
 PrefabInstance:
   m_ObjectHideFlags: 0

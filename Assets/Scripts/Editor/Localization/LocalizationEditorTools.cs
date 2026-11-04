@@ -364,6 +364,7 @@ public static class LocalizationEditorTools
         }
 
         Put(LocalizationKeys.HintInteract, "[E] Interact");
+        Put(LocalizationKeys.HintCollectClothesEnding, "[E] Collect Clothes (Ending)");
         Put(LocalizationKeys.HintTalk, "[E] Talk");
         Put(LocalizationKeys.HintCheckPager, "[TAB] Check pager");
         Put(LocalizationKeys.HintPagerFirstRing, "Your pager is buzzing\nPress [TAB] to read it");

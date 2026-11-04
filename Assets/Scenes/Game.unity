@@ -6141,11 +6141,11 @@ MonoBehaviour:
   forcedStoryPhase: 29
   presentationMode: 3
   forceCancelPrevious: 1
-  isRespondSupportPager: 1
+  isRespondSupportPager: 0
   playerPoseMark: {fileID: 0}
   tweenPlayerToMark: 0
   playerTweenDuration: -1
-  nextDialogueTrigger: {fileID: 1453319768}
+  nextDialogueTrigger: {fileID: 0}
   storyPhaseController: {fileID: 391321795}
 --- !u!1 &394362776
 GameObject:
@@ -35830,6 +35830,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 0
   minStoryPhase: 0
   useMaxStoryPhase: 0
@@ -38217,6 +38219,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 1
   minStoryPhase: 23
   useMaxStoryPhase: 0
@@ -38285,6 +38289,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 1
   minStoryPhase: 6
   useMaxStoryPhase: 0
@@ -41829,6 +41835,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 0
   minStoryPhase: 0
   useMaxStoryPhase: 0
@@ -91244,6 +91252,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 1
   minStoryPhase: 67
   useMaxStoryPhase: 0
@@ -93006,6 +93016,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 1
   minStoryPhase: 15
   useMaxStoryPhase: 1
@@ -106049,6 +106061,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 1
   minStoryPhase: 23
   useMaxStoryPhase: 0
@@ -109564,6 +109578,8 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls: []
+  interactionHint: 
+  interactionHintKey: 
   useMinStoryPhase: 1
   minStoryPhase: 23
   useMaxStoryPhase: 0

@@ -1,6 +1,7 @@
 key,text
 hint.check_pager,"[TAB] Check pager
 [CTRL] Crouch"
+hint.collect_clothes_ending,[E] Collect Clothes (Ending)
 hint.dialogue_choice,Click an option to choose
 hint.dialogue_progress,[SPACE] Continue
 hint.interact,[E] Interact
