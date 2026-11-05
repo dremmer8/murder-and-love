@@ -256,9 +256,16 @@ public class ControlHintsPresenter : MonoBehaviour
             && dialogue.ActiveMode == DialoguePresentationMode.Standard
             && GameStateManager.CurrentState == GameState.Dialogue)
         {
-            hint = dialogue.IsChoosing
-                ? Loc(LocalizationKeys.HintDialogueChoice, dialogueChoiceHint)
-                : Loc(LocalizationKeys.HintDialogueProgress, dialogueProgressHint);
+            if (dialogue.IsChoosing)
+            {
+                hint = Loc(LocalizationKeys.HintDialogueChoice, dialogueChoiceHint);
+                return true;
+            }
+
+            if (dialogue.IsAutoAdvancingLines)
+                return false;
+
+            hint = Loc(LocalizationKeys.HintDialogueProgress, dialogueProgressHint);
             return true;
         }
 

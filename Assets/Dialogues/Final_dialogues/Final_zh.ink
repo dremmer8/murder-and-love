@@ -762,7 +762,6 @@ VAR knows_backroom = false
 //  PHASE 10 After pager phase for around 5 sec, if player didn’t find the detergent yet.
 // =============================================================================
 == Thought_about_how_detergent_looks ==
-~ game_progression = 11
 ~ ChangeCamera("b1")
 思绪：王太太说强力洗衣剂是蓝色的，应该在架子上某个地方。 # vo:p_11_l_1
 ~ ChangeCamera("Player")

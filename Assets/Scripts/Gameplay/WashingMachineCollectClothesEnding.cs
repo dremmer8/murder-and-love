@@ -2,13 +2,13 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// After Jason's phase-29 pager, looking at a running washer offers Collect Clothes
-/// and starts the completion ending. Built at runtime so locked minigame colliders
-/// do not block the prompt.
+/// After the player leaves the backroom (Mandy smoking / game_progression 26),
+/// looking at a washer they already started offers Collect Clothes and starts
+/// the completion ending.
 /// </summary>
 public class WashingMachineCollectClothesEnding : MonoBehaviour
 {
-    public const int RequiredProgression = 29;
+    public const int RequiredProgression = 26;
     const string PromptFallback = "[E] Collect Clothes (Ending)";
 
     [SerializeField] DoWorkTrigger doWorkTrigger;
@@ -19,7 +19,10 @@ public class WashingMachineCollectClothesEnding : MonoBehaviour
 
     Interactable _interactable;
     Collider _collider;
+    BoxCollider _hostCollider;
+    MinigameActivator _minigame;
     bool _built;
+    bool _disabledHostCollider;
 
     public static void ResetPlaySessionStaticState() => s_endingUnlocked = false;
 
@@ -28,16 +31,23 @@ public class WashingMachineCollectClothesEnding : MonoBehaviour
 
     void Awake()
     {
+        _minigame = GetComponent<MinigameActivator>()
+            ?? GetComponentInParent<MinigameActivator>();
+        _hostCollider = GetComponent<BoxCollider>();
         ResolveDoWorkTrigger();
     }
 
     void OnDestroy()
     {
+        RestoreHostCollider();
         UnsubscribeInteractable();
     }
 
     void Update()
     {
+        ResolveDoWorkTrigger();
+        TryUnlockFromProgression();
+
         bool available = IsAvailable();
         if (available)
             EnsureInteractable();
@@ -63,6 +73,19 @@ public class WashingMachineCollectClothesEnding : MonoBehaviour
             doWorkTrigger = cloth.doWorkTrigger;
     }
 
+    void TryUnlockFromProgression()
+    {
+        if (s_endingUnlocked)
+            return;
+
+        int progression = GlobalVariableOperator.Instance != null
+            ? GlobalVariableOperator.Instance.GameProgression
+            : 0;
+
+        if (progression >= RequiredProgression)
+            s_endingUnlocked = true;
+    }
+
     void EnsureInteractable()
     {
         if (_built)
@@ -70,11 +93,10 @@ public class WashingMachineCollectClothesEnding : MonoBehaviour
 
         _built = true;
 
-        BoxCollider hostBox = GetComponent<BoxCollider>();
-        if (hostBox != null)
+        if (_hostCollider != null)
         {
-            colliderSize = AbsVector(hostBox.size);
-            colliderCenter = hostBox.center;
+            colliderSize = AbsVector(_hostCollider.size);
+            colliderCenter = _hostCollider.center;
         }
 
         Transform host = transform.Find("CollectClothesEnding");
@@ -140,9 +162,21 @@ public class WashingMachineCollectClothesEnding : MonoBehaviour
         return new Vector3(Mathf.Abs(value.x), Mathf.Abs(value.y), Mathf.Abs(value.z));
     }
 
+    bool MachineWasActivated()
+    {
+        if (doWorkTrigger != null && doWorkTrigger.IsWorking)
+            return true;
+
+        // Minigame lock means this washer already ran even if the DoWork reference is missing.
+        return _minigame != null && _minigame.IsInteractionLocked;
+    }
+
     bool IsAvailable()
     {
-        if (doWorkTrigger == null || !doWorkTrigger.IsWorking)
+        if (!s_endingUnlocked)
+            return false;
+
+        if (!MachineWasActivated())
             return false;
 
         if (GameStateManager.CurrentState != GameState.Gameplay)
@@ -155,23 +189,39 @@ public class WashingMachineCollectClothesEnding : MonoBehaviour
             && (GameManager.Instance.HasReachedEnding || GameManager.Instance.IsCutscenePlaying))
             return false;
 
-        int progression = GlobalVariableOperator.Instance != null
-            ? GlobalVariableOperator.Instance.GameProgression
-            : 0;
-
-        if (progression >= RequiredProgression)
-            s_endingUnlocked = true;
-
-        return s_endingUnlocked;
+        return true;
     }
 
     void ApplyAvailability(bool available)
     {
-        if (_collider == null)
+        if (available)
+            DisableHostColliderForEnding();
+        else
+            RestoreHostCollider();
+
+        if (_collider != null && _collider.enabled != available)
+            _collider.enabled = available;
+    }
+
+    void DisableHostColliderForEnding()
+    {
+        if (_hostCollider == null || _disabledHostCollider)
             return;
 
-        if (_collider.enabled != available)
-            _collider.enabled = available;
+        _hostCollider.enabled = false;
+        _disabledHostCollider = true;
+    }
+
+    void RestoreHostCollider()
+    {
+        if (!_disabledHostCollider || _hostCollider == null)
+            return;
+
+        // Keep locked minigames from becoming startable again.
+        if (_minigame == null || !_minigame.IsInteractionLocked)
+            _hostCollider.enabled = true;
+
+        _disabledHostCollider = false;
     }
 
     void UnsubscribeInteractable()

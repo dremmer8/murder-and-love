@@ -45,9 +45,17 @@ public class DialogueManager : MonoBehaviour
     private bool completionEpilogueMode;
     private float completionEpilogueLineDuration = 5f;
 
+    public const string ChaosBlackoutKnot = "Chaos_blackout";
+
     public bool dialogueIsPlaying { get; private set; }
     public bool IsCompletionEpilogueMode => completionEpilogueMode;
     public DialoguePresentationMode ActiveMode => activeMode;
+
+    /// <summary>
+    /// True when lines advance on a timer (ending cutscene, completion epilogue, or Chaos_blackout).
+    /// Space/click should not skip; choices still wait for a click.
+    /// </summary>
+    public bool IsAutoAdvancingLines => IsLineAutoAdvanceActive();
 
     /// <summary>True while Space/click advance / dialogue exit is blocked (e.g. give-item anim).</summary>
     public bool IsAdvanceLocked => Time.time < advanceLockedUntil;
@@ -126,7 +134,7 @@ public class DialogueManager : MonoBehaviour
         if (Time.time < nextInputTime)
             return;
 
-        if (IsEndingCutsceneAutoAdvanceActive() || completionEpilogueMode)
+        if (IsLineAutoAdvanceActive())
             return;
 
         if (!isChoosing && (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)))
@@ -146,6 +154,20 @@ public class DialogueManager : MonoBehaviour
     {
         GameManager game = GameManager.Instance;
         return game != null && game.IsEndingCutscenePlaying;
+    }
+
+    bool IsChaosBlackoutAutoAdvance()
+    {
+        return dialogueIsPlaying
+            && activeMode == DialoguePresentationMode.Standard
+            && string.Equals(activeKnotName, ChaosBlackoutKnot, StringComparison.Ordinal);
+    }
+
+    bool IsLineAutoAdvanceActive()
+    {
+        return completionEpilogueMode
+            || IsEndingCutsceneAutoAdvanceActive()
+            || IsChaosBlackoutAutoAdvance();
     }
 
     /// <summary>Post-completion-cutscene black-screen epilogue: fixed hold per line, no player input.</summary>
@@ -195,7 +217,13 @@ public class DialogueManager : MonoBehaviour
         }
 
         if (dialogueIsPlaying && mode != DialoguePresentationMode.Pager)
-            return;
+        {
+            // Shelf / idle thoughts must not block pickup, washer, or NPC knots.
+            if (activeMode == DialoguePresentationMode.InternalMonologue)
+                AbortActivePresentation();
+            else
+                return;
+        }
 
         // Pager can replace an existing Jason thread while the player is free.
         if (mode == DialoguePresentationMode.Pager && dialogueIsPlaying)
@@ -673,7 +701,7 @@ public class DialogueManager : MonoBehaviour
             if (!completionEpilogueMode)
                 PlayVoiceOverForLine(trimmed, inkTags);
 
-            if (completionEpilogueMode || IsEndingCutsceneAutoAdvanceActive())
+            if (IsLineAutoAdvanceActive())
             {
                 HideChoiceButtons();
                 ShowStandardLineImmediate(trimmed, writer);

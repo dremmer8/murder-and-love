@@ -104,15 +104,43 @@ public class InteractionSystem : MonoBehaviour
                 QueryTriggerInteraction.Collide))
             return false;
 
-        interactable = hit.collider.GetComponentInParent<Interactable>();
-        if (interactable == null || !interactable.CanInteract())
-        {
-            interactable = null;
+        interactable = FindUsableInteractable(hit.collider);
+        if (interactable == null)
             return false;
-        }
 
         hitDistance = hit.distance;
         return true;
+    }
+
+    /// <summary>
+    /// The look ray may hit a locked minigame volume that still has a gated Interactable.
+    /// Prefer an enabled child that can actually be used (e.g. collect-clothes ending).
+    /// </summary>
+    static Interactable FindUsableInteractable(Collider hitCollider)
+    {
+        if (hitCollider == null)
+            return null;
+
+        Interactable usable = FirstUsable(hitCollider.GetComponentsInChildren<Interactable>());
+        if (usable != null)
+            return usable;
+
+        return FirstUsable(hitCollider.GetComponentsInParent<Interactable>());
+    }
+
+    static Interactable FirstUsable(Interactable[] candidates)
+    {
+        if (candidates == null)
+            return null;
+
+        for (int i = 0; i < candidates.Length; i++)
+        {
+            Interactable candidate = candidates[i];
+            if (candidate != null && candidate.isActiveAndEnabled && candidate.CanInteract())
+                return candidate;
+        }
+
+        return null;
     }
 
     /// <summary>

@@ -762,7 +762,6 @@ J: TTYL. # vo:p_10_l_6
 //  PHASE 10 After pager phase for around 5 sec, if player didn’t find the detergent yet.
 // =============================================================================
 == Thought_about_how_detergent_looks ==
-~ game_progression = 11
 ~ ChangeCamera("b1")
 Thoughts: Mrs Wong said that the heavy-duty detergent is blue and should be somewhere on the shelf. # vo:p_11_l_1
 ~ ChangeCamera("Player")

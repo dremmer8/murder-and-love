@@ -309,7 +309,12 @@ public class DialogueTrigger : MonoBehaviour
             manager.AbortActivePresentation();
         }
         else if (manager.IsBusy && presentationMode != DialoguePresentationMode.Pager && !isRespondSupportPager)
-            return false;
+        {
+            if (manager.ActiveMode != DialoguePresentationMode.InternalMonologue)
+                return false;
+
+            manager.AbortActivePresentation();
+        }
 
         // Pager threads replace each other; don't block on IsBusy from NPCs.
         if ((presentationMode == DialoguePresentationMode.Pager || isRespondSupportPager)

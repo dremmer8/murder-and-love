@@ -384,6 +384,7 @@ public static class LocalizationEditorTools
         Put(LocalizationKeys.PagerStartTyping, "start typing");
         Put(LocalizationKeys.PagerRespondReply, "I'm done. The wash cycles should be finished in a few minutes.");
 
+        Put(LocalizationKeys.CreditsThankYou, "Thank you so much for playing!");
         Put(LocalizationKeys.MenuPlay, "Play");
         Put(LocalizationKeys.MenuResume, "Resume");
         Put(LocalizationKeys.MenuOptions, "Options");

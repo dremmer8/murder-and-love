@@ -37,7 +37,7 @@ public class GameManager : MonoBehaviour
     [Tooltip("Opened in the system browser after the credits delay.")]
     [SerializeField] private string surveyUrl = "https://forms.gle/UcCQp4xbSwmSaTvLA";
 
-    [Tooltip("Seconds to wait after credits appear before opening the survey.")]
+    [Tooltip("Fallback seconds to wait after credits appear before opening the survey, used only if CreditsRoller is missing.")]
     [SerializeField] private float surveyOpenDelay = 10f;
 
     [Header("Completion Ending")]
@@ -484,16 +484,31 @@ public class GameManager : MonoBehaviour
         if (creditsObject == null)
             return;
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         creditsObject.SetActive(true);
-        StartCoroutine(OpenSurveyAfterDelay());
+        StartCoroutine(PlayCreditsThenSurvey());
     }
 
-    IEnumerator OpenSurveyAfterDelay()
+    IEnumerator PlayCreditsThenSurvey()
     {
-        yield return new WaitForSeconds(surveyOpenDelay);
+        CreditsRoller roller = creditsObject != null
+            ? creditsObject.GetComponent<CreditsRoller>()
+            : null;
 
+        if (roller != null)
+            yield return roller.Play();
+        else if (surveyOpenDelay > 0f)
+            yield return new WaitForSeconds(surveyOpenDelay);
+
+        OpenSurvey();
+    }
+
+    void OpenSurvey()
+    {
         if (string.IsNullOrWhiteSpace(surveyUrl))
-            yield break;
+            return;
 
         Application.OpenURL(surveyUrl.Trim());
     }

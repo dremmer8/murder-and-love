@@ -34,7 +34,7 @@ MonoBehaviour:
   - storyPhase: 11
     knotName: Thought_about_how_detergent_looks
     requiredProgression: 8
-    maxProgression: 9999
+    maxProgression: 11
     playOnce: 1
   - storyPhase: 12
     knotName: Thought_about_got_right_detergent
@@ -43,7 +43,7 @@ MonoBehaviour:
     playOnce: 1
   - storyPhase: 13
     knotName: Thought_washing_clothes_1
-    requiredProgression: 12
+    requiredProgression: 8
     maxProgression: 9999
     playOnce: 1
   - storyPhase: 14

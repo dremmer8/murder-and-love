@@ -33,6 +33,7 @@ public static class LocalizationKeys
     public const string MenuBack = "menu.back";
     public const string MenuExit = "menu.exit";
     public const string MenuExitToMenu = "menu.exit_to_menu";
+    public const string CreditsThankYou = "credits.thank_you";
 
     public static string Task(int index) => $"task.{index}";
 

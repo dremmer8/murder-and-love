@@ -922,7 +922,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &55097652
 Transform:
   m_ObjectHideFlags: 0
@@ -988,9 +988,9 @@ MonoBehaviour:
   interactKey: 0
   recheckWhileInside: 1
   requiredStayDuration: 20
-  minStoryPhase: 0
+  minStoryPhase: 8
   useMaxStoryPhase: 1
-  maxStoryPhase: 11
+  maxStoryPhase: 10
   useForcedStoryPhase: 1
   forcedStoryPhase: 11
   presentationMode: 2
@@ -26342,6 +26342,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1697653118}
   - component: {fileID: 1697653119}
+  - component: {fileID: 1697653120}
   m_Layer: 5
   m_Name: Credits
   m_TagString: Untagged
@@ -26384,6 +26385,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3f7c1d9e4a5426d8c0b2f7a1e6d3948, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1697653120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697653117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e4c2a71b8d64f1e9c3a5b7d0e2f4a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  background: {fileID: 2024434813}
+  scrollSpeed: 35
+  edgePadding: 80
+  thankYouFadeDuration: 0.8
+  thankYouHoldDuration: 3.5
+  thankYouFontSize: 28
 --- !u!1 &1699228606
 GameObject:
   m_ObjectHideFlags: 0
@@ -29403,7 +29422,7 @@ MonoBehaviour:
   useForcedStoryPhase: 1
   forcedStoryPhase: 12
   presentationMode: 2
-  forceCancelPrevious: 0
+  forceCancelPrevious: 1
   isRespondSupportPager: 0
   playerPoseMark: {fileID: 0}
   tweenPlayerToMark: 0
@@ -85594,7 +85613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 657898517183491655, guid: 2483e5c2d6b61f346b3466a300b1c826, type: 3}
       propertyPath: minStoryPhase
-      value: 11
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 657898517183491655, guid: 2483e5c2d6b61f346b3466a300b1c826, type: 3}
       propertyPath: requiredBasketSlotKey
