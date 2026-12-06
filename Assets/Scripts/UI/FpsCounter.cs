@@ -2,15 +2,11 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Caps the game at a target frame rate and shows a running average FPS on a TMP label.
+/// Syncs presentation to the display and shows a running average FPS on a TMP label.
 /// Assign a TextMeshProUGUI in the Inspector (or leave empty to use one on this object / children).
 /// </summary>
 public class FpsCounter : MonoBehaviour
 {
-    [Header("Frame Cap")]
-    [Tooltip("Maximum frames per second. VSync is disabled so this cap can take effect.")]
-    [SerializeField] int targetFrameRate = 60;
-
     [Header("Display")]
     [SerializeField] TextMeshProUGUI fpsLabel;
     [SerializeField] string displayFormat = "FPS: {0:0.0}";
@@ -31,15 +27,16 @@ public class FpsCounter : MonoBehaviour
         if (fpsLabel == null)
             fpsLabel = GetComponentInChildren<TextMeshProUGUI>(true);
 
-        QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = targetFrameRate;
+        // A software FPS cap presents mid-refresh and tears in the player. VSync waits
+        // for the vertical blank. -1 lets the display pace the frame rate.
+        QualitySettings.vSyncCount = 1;
+        Application.targetFrameRate = -1;
 
         _timeLeft = updateInterval;
     }
 
     void OnValidate()
     {
-        targetFrameRate = Mathf.Max(1, targetFrameRate);
         updateInterval = Mathf.Max(0.05f, updateInterval);
         averageWindowSeconds = Mathf.Max(0.1f, averageWindowSeconds);
     }
